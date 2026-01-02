@@ -1,0 +1,114 @@
+.milestones-section h2 {
+  margin-bottom: var(--spacing-lg);
+  color: var(--gray-900);
+  font-size: var(--text-xl);
+}
+
+.milestones-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.milestone-item {
+  display: flex;
+  gap: var(--spacing-md);
+  padding: var(--spacing-lg);
+  background-color: var(--gray-50);
+  border-radius: var(--radius-md);
+  border-left: 4px solid var(--gray-300);
+}
+
+.milestone-item.milestone-completed {
+  border-left-color: var(--success);
+  background-color: rgba(16, 185, 129, 0.05);
+}
+
+.milestone-item.milestone-in-progress {
+  border-left-color: var(--primary);
+  background-color: rgba(37, 99, 235, 0.05);
+}
+
+.milestone-item.milestone-pending {
+  border-left-color: var(--gray-400);
+}
+
+.milestone-indicator {
+  flex-shrink: 0;
+}
+
+.milestone-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: var(--text-lg);
+  font-weight: 700;
+}
+
+.milestone-completed .milestone-icon {
+  background-color: var(--success);
+  color: #ffffff;
+}
+
+.milestone-in-progress .milestone-icon {
+  background-color: var(--primary);
+  color: #ffffff;
+  animation: spin 2s linear infinite;
+}
+
+.milestone-pending .milestone-icon {
+  background-color: var(--gray-300);
+  color: var(--gray-600);
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.milestone-content {
+  flex: 1;
+}
+
+.milestone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-xs);
+  gap: var(--spacing-md);
+}
+
+.milestone-header h3 {
+  font-size: var(--text-lg);
+  margin: 0;
+  color: var(--gray-900);
+  flex: 1;
+}
+
+.milestone-date {
+  font-size: var(--text-sm);
+  color: var(--gray-600);
+  white-space: nowrap;
+}
+
+.milestone-status-text {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--gray-600);
+}
+
+.milestone-completed .milestone-status-text {
+  color: var(--success);
+}
+
+.milestone-in-progress .milestone-status-text {
+  color: var(--primary);
+}
+

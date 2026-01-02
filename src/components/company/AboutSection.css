@@ -1,0 +1,41 @@
+.about-section {
+  background-color: var(--bg-primary, #000000);
+  color: #ffffff;
+}
+
+.about-content {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.about-content.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-content h1 {
+  margin-bottom: var(--spacing-xl);
+  color: #ffffff;
+}
+
+.about-text {
+  text-align: left;
+}
+
+.about-text p {
+  font-size: var(--text-lg);
+  line-height: 1.8;
+  margin-bottom: var(--spacing-lg);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+@media (max-width: 768px) {
+  .about-text {
+    text-align: center;
+  }
+}
+

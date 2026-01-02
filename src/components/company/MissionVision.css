@@ -1,0 +1,103 @@
+.mission-vision {
+  background-color: var(--bg-secondary, #0a0a0a);
+  color: #ffffff;
+}
+
+.mission-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: var(--spacing-2xl);
+  margin-bottom: var(--spacing-3xl);
+}
+
+.mission-card,
+.vision-card {
+  background-color: var(--bg-primary, #000000);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(251, 219, 107, 0.1);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.mission-card.visible,
+.vision-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.mission-card h2,
+.vision-card h2 {
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
+}
+
+.mission-card p,
+.vision-card p {
+  font-size: var(--text-lg);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.values-section {
+  margin-top: var(--spacing-3xl);
+}
+
+.values-title {
+  text-align: center;
+  margin-bottom: var(--spacing-2xl);
+  color: #ffffff;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--spacing-xl);
+}
+
+.value-card {
+  background-color: var(--bg-primary, #000000);
+  padding: var(--spacing-xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(251, 219, 107, 0.1);
+  text-align: center;
+  transition: transform var(--transition-base), box-shadow var(--transition-base), opacity var(--transition-slow);
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.value-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.value-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.value-card h3 {
+  color: var(--primary);
+  margin-bottom: var(--spacing-md);
+  font-weight: 700;
+}
+
+.value-card p {
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .mission-vision-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .values-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

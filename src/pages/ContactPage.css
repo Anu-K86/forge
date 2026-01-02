@@ -1,0 +1,43 @@
+.contact-page {
+  min-height: 100vh;
+  position: relative;
+}
+
+.contact-content-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-hero {
+  background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
+  color: #ffffff;
+  text-align: center;
+}
+
+.contact-hero h1 {
+  color: var(--primary);
+}
+
+.contact-hero .section-subtitle {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: var(--text-lg);
+}
+
+.contact-content {
+  background-color: var(--bg-primary, #000000);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--spacing-3xl);
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (max-width: 968px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+

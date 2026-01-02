@@ -1,0 +1,29 @@
+.home-page {
+  position: relative;
+  min-height: 500vh; /* Tall scrollable page like Threlte */
+  background: var(--bg-primary, #0a0a0a);
+}
+
+/* Hero section - fixed during animation phase */
+.home-page > :first-child {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 10;
+}
+
+/* Content sections - appear after hero animation completes */
+.home-page > :not(:first-child) {
+  position: relative;
+  z-index: 1;
+  background: var(--bg-primary, #0a0a0a);
+}
+
+/* First content section starts after 2.5 viewport heights (when hero fades out) */
+.home-page > :nth-child(2) {
+  margin-top: 200vh; /* 2 viewport heights for smoother transition */
+  padding-top: 50vh; /* Additional padding for smooth scroll */
+}
+

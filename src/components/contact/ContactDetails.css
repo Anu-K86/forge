@@ -1,0 +1,152 @@
+.contact-details {
+  background-color: var(--bg-secondary, #0a0a0a);
+  padding: var(--spacing-2xl);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  border: 1px solid rgba(251, 219, 107, 0.1);
+  color: #ffffff;
+}
+
+.contact-details h2 {
+  margin-bottom: var(--spacing-xl);
+  color: #ffffff;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-2xl);
+}
+
+.contact-item {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: flex-start;
+}
+
+.contact-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 8px rgba(251, 219, 107, 0.5));
+}
+
+.contact-item h3 {
+  font-size: var(--text-lg);
+  margin-bottom: var(--spacing-xs);
+  color: #ffffff;
+}
+
+.contact-item a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+.contact-item a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+.contact-item address {
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.8);
+  line-height: 1.6;
+}
+
+.social-section {
+  margin-bottom: var(--spacing-2xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid rgba(251, 219, 107, 0.2);
+}
+
+.social-section h3 {
+  margin-bottom: var(--spacing-md);
+  color: #ffffff;
+}
+
+.social-links {
+  display: flex;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+}
+
+.social-links a {
+  color: var(--primary);
+  text-decoration: none;
+  padding: var(--spacing-sm) var(--spacing-md);
+  border: 1px solid var(--primary);
+  border-radius: var(--radius-md);
+  transition: all var(--transition-fast);
+}
+
+.social-links a:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.map-section {
+  margin-top: var(--spacing-2xl);
+  padding-top: var(--spacing-xl);
+  border-top: 1px solid rgba(251, 219, 107, 0.2);
+}
+
+.map-section h3 {
+  margin-bottom: var(--spacing-md);
+  color: #ffffff;
+}
+
+.google-map {
+  width: 100%;
+  /* Fixed height to prevent CLS */
+  height: 300px;
+  min-height: 300px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid rgba(251, 219, 107, 0.2);
+}
+
+.map-loading {
+  width: 100%;
+  height: 300px;
+  min-height: 300px;
+  background-color: var(--bg-primary, #000000);
+  border: 1px solid rgba(251, 219, 107, 0.2);
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.map-placeholder {
+  background-color: var(--bg-primary, #000000);
+  border: 2px dashed rgba(251, 219, 107, 0.3);
+  border-radius: var(--radius-md);
+  padding: var(--spacing-xl);
+  text-align: center;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.map-note {
+  font-size: var(--text-sm);
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: var(--spacing-sm);
+  line-height: 1.6;
+}
+
+.map-note code {
+  background-color: var(--bg-secondary, #0a0a0a);
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--primary);
+  border: 1px solid rgba(251, 219, 107, 0.2);
+}
+
+.map-note a {
+  color: var(--primary);
+  text-decoration: underline;
+}
+

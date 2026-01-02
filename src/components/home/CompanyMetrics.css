@@ -1,0 +1,77 @@
+.company-metrics {
+  background-color: var(--bg-primary, #000000);
+  color: #ffffff;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--spacing-xl);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity var(--transition-slow), transform var(--transition-slow);
+}
+
+.metrics-grid.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.metric-card {
+  text-align: center;
+  padding: var(--spacing-xl);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  border-radius: var(--radius-lg);
+  color: #000000;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out, box-shadow var(--transition-base);
+}
+
+.metrics-grid.visible .metric-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.metric-card:nth-child(1) { transition-delay: 0.1s; }
+.metric-card:nth-child(2) { transition-delay: 0.2s; }
+.metric-card:nth-child(3) { transition-delay: 0.3s; }
+.metric-card:nth-child(4) { transition-delay: 0.4s; }
+
+.metric-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-xl);
+}
+
+.metric-value {
+  font-size: var(--text-5xl);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: var(--spacing-sm);
+  color: #000000;
+}
+
+.metric-label {
+  font-size: var(--text-lg);
+  font-weight: 500;
+  color: #000000;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+  }
+
+  .metric-value {
+    font-size: var(--text-4xl);
+  }
+
+  .metric-label {
+    font-size: var(--text-base);
+  }
+}
+

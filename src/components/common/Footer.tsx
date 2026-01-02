@@ -9,7 +9,7 @@ const Footer = () => {
       <div className="container">
         <div className="footer-content">
           <div className="footer-section">
-            <h3 className="footer-logo">Forge</h3>
+            <h3 className="footer-logo">WEBFORGE</h3>
             <p className="footer-description">
               Professional services and solutions for your business needs.
             </p>
@@ -37,7 +37,7 @@ const Footer = () => {
             <h4 className="footer-heading">Contact</h4>
             <ul className="footer-contact">
               <li>
-                <a href="mailto:info@forge.com">info@forge.com</a>
+                <a href="mailto:info@WEBFORGE.com">info@WEBFORGE.com</a>
               </li>
               <li>
                 <a href="tel:+1234567890">+1 (234) 567-890</a>
@@ -78,7 +78,7 @@ const Footer = () => {
         </div>
 
         <div className="footer-bottom">
-          <p>&copy; {currentYear} Forge. All rights reserved.</p>
+          <p>&copy; {currentYear} WEBFORGE. All rights reserved.</p>
         </div>
       </div>
     </footer>

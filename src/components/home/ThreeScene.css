@@ -9,6 +9,8 @@
   pointer-events: none;
   /* Fixed dimensions to prevent layout shift */
   min-height: 600px;
+  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: opacity;
 }
 
 .three-scene-container canvas {

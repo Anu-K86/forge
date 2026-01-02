@@ -5,7 +5,7 @@ import { ThrelteStars } from './ThrelteStars'
 import { ThrelteCubes } from './ThrelteCubes'
 import './ThreeScene.css'
 
-// Scroll-based camera controller
+// Scroll-based camera controller with smooth interpolation
 function ScrollCameraController({ scrollProgress }: { scrollProgress: number }) {
   const { camera } = useThree()
   const prefersReducedMotion = useReducedMotion()
@@ -28,15 +28,16 @@ function ScrollCameraController({ scrollProgress }: { scrollProgress: number }) 
       const targetY = 5
       const y = baseY - (animProgress * (baseY - targetY))
 
-      camera.position.z += (z - camera.position.z) * 0.1
-      camera.position.y += (y - camera.position.y) * 0.1
+      // Smooth interpolation to prevent twitchiness
+      camera.position.z += (z - camera.position.z) * 0.08
+      camera.position.y += (y - camera.position.y) * 0.08
       camera.position.x = 10 - animProgress * 2
     } else {
-      // During content scroll: Camera moves further
+      // During content scroll: Camera moves further (smoothly)
       const z = 10 - contentProgress * 2
       const y = 5 - contentProgress * 1
-      camera.position.z += (z - camera.position.z) * 0.1
-      camera.position.y += (y - camera.position.y) * 0.1
+      camera.position.z += (z - camera.position.z) * 0.08
+      camera.position.y += (y - camera.position.y) * 0.08
       camera.position.x = 8 - contentProgress * 1
     }
 

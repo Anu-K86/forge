@@ -21,7 +21,7 @@ const Header = () => {
       <div className="container">
         <nav className="navbar" role="navigation" aria-label="Main navigation">
           <Link to="/" className="logo" onClick={closeMenu}>
-            <span className="logo-text">Forge</span>
+            <span className="logo-text">WEBFORGE</span>
           </Link>
 
           <button
@@ -65,15 +65,6 @@ const Header = () => {
                 onClick={closeMenu}
               >
                 Contact
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/client/login"
-                className="nav-cta"
-                onClick={closeMenu}
-              >
-                Client Login
               </Link>
             </li>
           </ul>

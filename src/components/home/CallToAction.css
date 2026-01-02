@@ -1,6 +1,7 @@
-.cta {
+.cta.section {
   background: linear-gradient(135deg, #000000 0%, #0a0a0a 100%);
   color: #ffffff;
+  padding: var(--spacing-lg) 0 var(--spacing-md) 0 !important;
 }
 
 .cta-content {
@@ -17,7 +18,7 @@
 .cta-content p {
   font-size: var(--text-lg);
   color: rgba(255, 255, 255, 0.9);
-  margin-bottom: var(--spacing-2xl);
+  margin-bottom: var(--spacing-lg);
 }
 
 .cta-buttons {

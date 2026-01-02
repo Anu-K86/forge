@@ -1,10 +1,10 @@
 .home-page {
   position: relative;
-  min-height: 500vh; /* Tall scrollable page like Threlte */
   background: var(--bg-primary, #0a0a0a);
+  scroll-behavior: smooth;
 }
 
-/* Hero section - fixed during animation phase */
+/* Hero section - fixed during animation phase, then becomes relative */
 .home-page > :first-child {
   position: fixed;
   top: 0;
@@ -14,6 +14,14 @@
   z-index: 10;
 }
 
+/* When hero fades out, it should not block content */
+.home-page > :first-child.hero-scrolling {
+  position: relative;
+  z-index: 1;
+  height: auto;
+  min-height: 100vh;
+}
+
 /* Content sections - appear after hero animation completes */
 .home-page > :not(:first-child) {
   position: relative;
@@ -21,9 +29,12 @@
   background: var(--bg-primary, #0a0a0a);
 }
 
-/* First content section starts after 2.5 viewport heights (when hero fades out) */
+/* First content section (Services) - starts appearing when hero fades out */
 .home-page > :nth-child(2) {
-  margin-top: 200vh; /* 2 viewport heights for smoother transition */
-  padding-top: 50vh; /* Additional padding for smooth scroll */
+  margin-top: 185vh; /* Start at 1.85 viewport heights - when services start revealing */
+  padding-top: var(--spacing-xl);
+  position: relative;
+  z-index: 2;
+  min-height: 100vh; /* Ensure enough space for reveal animation */
 }
 

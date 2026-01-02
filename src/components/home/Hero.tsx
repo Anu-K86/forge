@@ -26,10 +26,26 @@ const Hero = () => {
     }
   }, [isVisible])
 
-  // Hero should be fixed during animation phase (0-2.5), then fade out completely
-  const isFixed = springScrollPos < 2.5
-  const heroOpacity = springScrollPos < 2.5 ? 1 : 0
-  const pointerEvents = springScrollPos < 2.5 ? 'auto' : 'none'
+  // Hero should be fixed during animation phase (0-2.5), then fade out
+  // Start fading at 1.5, fully faded at 2.0
+  const fadeStart = 1.5
+  const fadeEnd = 2.0
+  const heroOpacity = springScrollPos < fadeStart 
+    ? 1 
+    : springScrollPos > fadeEnd 
+    ? 0 
+    : 1 - ((springScrollPos - fadeStart) / (fadeEnd - fadeStart))
+  
+  // Hero becomes relative (not fixed) when it starts fading so services can appear behind/under it
+  const isFixed = springScrollPos < fadeEnd
+  const pointerEvents = springScrollPos < fadeEnd ? 'auto' : 'none'
+  
+  // Three.js scene opacity - fade out smoothly
+  const threeOpacity = springScrollPos < 1.2 
+    ? 1 
+    : springScrollPos > 1.8 
+    ? 0 
+    : 1 - ((springScrollPos - 1.2) / (1.8 - 1.2))
 
   return (
     <section 
@@ -37,10 +53,12 @@ const Hero = () => {
       className={`hero ${isFixed ? 'hero-fixed' : 'hero-scrolling'}`}
       style={{ opacity: heroOpacity, pointerEvents }}
     >
-      {/* Three.js canvas - shows animation first, fades out after scroll 2 */}
-      {isThreeLoaded && springScrollPos < 2.5 && (
+      {/* Three.js canvas - shows animation first, fades out smoothly */}
+      {isThreeLoaded && springScrollPos < fadeEnd && (
         <Suspense fallback={null}>
-          <ThreeScene isVisible={isVisible} scrollProgress={springScrollPos} />
+          <div style={{ opacity: threeOpacity, transition: 'opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1)' }}>
+            <ThreeScene isVisible={isVisible} scrollProgress={springScrollPos} />
+          </div>
         </Suspense>
       )}
       
@@ -49,14 +67,14 @@ const Hero = () => {
         <Reveal progress={springScrollPos} from={0.5} to={1}>
           <FadeOut progress={springScrollPos} from={1} to={1.2}>
             <div className="company-name-reveal">
-              <h1 className="company-name">FORGE</h1>
+              <h1 className="company-name">WEBFORGE</h1>
             </div>
           </FadeOut>
         </Reveal>
 
-        {/* Hero content - appears after company name fades out (scroll 1.2-1.7), stays visible */}
+        {/* Hero content - appears after company name fades out (scroll 1.2-1.7), stays visible longer */}
         <Reveal progress={springScrollPos} from={1.2} to={1.7}>
-          <FadeOut progress={springScrollPos} from={2.2} to={2.5}>
+          <FadeOut progress={springScrollPos} from={1.8} to={2.0}>
             <div className="hero-content">
               <h1 className="hero-headline">
                 Transform Your Business with

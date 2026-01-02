@@ -32,10 +32,10 @@ const AboutSection = () => {
     <section ref={sectionRef} className="about-section section">
       <div className="container">
         <div className={`about-content ${isVisible ? 'visible' : ''}`}>
-          <h1>About Forge</h1>
+          <h1>About WEBFORGE</h1>
           <div className="about-text">
             <p>
-              Forge is a leading provider of professional services and
+              WEBFORGE is a leading provider of professional services and
               innovative solutions. With years of experience and a team of
               dedicated experts, we help businesses transform, grow, and succeed
               in today's competitive landscape.

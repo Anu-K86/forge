@@ -16,7 +16,7 @@ const Timeline = () => {
     {
       year: 2018,
       title: 'Company Founded',
-      description: 'Forge was established with a vision to transform businesses.',
+      description: 'WEBFORGE was established with a vision to transform businesses.',
       achievement: 'Started with 5 team members',
     },
     {

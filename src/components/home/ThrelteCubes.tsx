@@ -120,7 +120,7 @@ function ThrelteCubesContent({ scrollProgress = 0 }: ThrelteCubesContentProps) {
     // After scroll 1, maintain final state
     const animProgress = Math.min(scrollProgress, 1)
     
-    // Group rotation - influenced by scroll
+    // Group rotation - smooth time-based + scroll-based
     const baseRotation = time * 0.1
     const scrollRotation = animProgress * Math.PI * 0.5
     groupRef.current.rotation.y = baseRotation + scrollRotation
